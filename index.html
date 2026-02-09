@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Teddy Day Krithu 🧸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #141833, #05060f 80%);
+  font-family: 'Poppins', sans-serif;
+  color: #f5f5f5;
+  overflow: hidden;
+}
+
+/* SOFT FLOATING STARS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255,255,255,0.8);
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 22px;
+}
+
+/* TEDDY GIF-STYLE LOOP */
+.teddy-box {
+  width: 220px;
+  margin-bottom: 22px;
+}
+
+.teddy-box img {
+  width: 100%;
+  animation: hugLoop 2.5s infinite ease-in-out;
+  filter: drop-shadow(0 0 25px rgba(255,182,193,0.35));
+}
+
+@keyframes hugLoop {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-6px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* MESSAGE */
+.message {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  border: none;
+  color: #000;
+  padding: 14px 28px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 0 25px rgba(255,182,193,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 15px rgba(255,182,193,0.7);
+}
+
+footer {
+  position: absolute;
+  bottom: 14px;
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Stars generator -->
+<script>
+for(let i=0;i<55;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(star);
+}
+</script>
+
+<div class="container">
+  <h1>Happy Teddy Day, Krithu 🧸</h1>
+  <div class="subtitle">A soft hug, just for you</div>
+
+  <div class="teddy-box">
+    <img src="teddy.webp" alt="Teddy Hug">
+  </div>
+
+  <div class="message">
+    If I could,<br>
+    I’d hug you like this<br>
+    a little longer… every day 🤍
+  </div>
+
+  <button onclick="playSong(this)">🧸 Tap for a teddy hug</button>
+
+  <audio id="song" src="konji.mp3"></audio>
+</div>
+
+<footer>Made with love 🌙</footer>
+
+<script>
+function playSong(btn) {
+  const song = document.getElementById("song");
+  song.play();
+  btn.innerText = "Playing for you, Krithu 💗";
+}
+</script>
+
+</body>
+</html>
+
